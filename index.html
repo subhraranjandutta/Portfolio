@@ -71,14 +71,16 @@
   .banner{position:relative; padding:110px 8vw 104px; overflow:hidden; background:#050812; isolation:isolate;}
   .banner__anim{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
   .banner__background{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%; opacity:.88;}
+  .banner__spaceship{position:absolute; z-index:1; width:clamp(76px, 11vw, 150px); height:auto; right:17%; top:18%; transform-origin:50% 50%; opacity:.94; filter:drop-shadow(0 0 12px rgba(255,205,150,.28)); animation:shipTurn 180s linear infinite;}
   .flare-motion{position:absolute; left:47%; top:-54%; width:82%; height:190%; transform-origin:67% 50%; mix-blend-mode:screen; opacity:.19; animation:flareTurn 180s linear infinite;}
   .flare-motion::before{content:""; position:absolute; inset:8% 0; border-radius:50%; background:radial-gradient(ellipse at 67% 50%, transparent 0 27%, rgba(255,224,190,.12) 30%, transparent 35%), conic-gradient(from 15deg at 67% 50%, transparent 0deg, rgba(255,190,125,.04) 38deg, rgba(255,225,190,.22) 62deg, transparent 92deg, transparent 180deg, rgba(255,155,90,.10) 238deg, transparent 278deg, transparent 360deg); filter:blur(18px);}
   .flare-pulse{position:absolute; inset:0; background:radial-gradient(ellipse at 82% 25%,rgba(255,232,200,.10),transparent 30%); mix-blend-mode:screen; opacity:.55; animation:flarePulse 17s ease-in-out infinite alternate;}
   @keyframes flareTurn{to{transform:rotate(360deg)}}
+  @keyframes shipTurn{to{transform:rotate(360deg)}}
   @keyframes flarePulse{from{opacity:.35}to{opacity:.72}}
   /* Keep the left side calm and dark so the name and role remain easy to read. */
   .banner__anim::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,8,18,.88) 0%,rgba(5,8,18,.70) 34%,rgba(5,8,18,.22) 68%,rgba(5,8,18,.05) 100%),linear-gradient(to top,rgba(5,8,18,.45),transparent 30%); pointer-events:none;}
-  @media(prefers-reduced-motion:reduce){.flare-motion,.flare-pulse{animation:none}}
+  @media(prefers-reduced-motion:reduce){.flare-motion,.flare-pulse,.banner__spaceship{animation:none}}
   .hero__contours{position:absolute; inset:0; width:100%; height:100%; opacity:0.35; pointer-events:none; z-index:1; color:var(--contour);}
   .banner__text{position:relative; z-index:2; max-width:760px; text-align:left;}
   .banner h1{font-size:clamp(2.4rem, 5vw, 3.6rem); font-weight:600; line-height:1.05; letter-spacing:-0.01em; margin-top:12px;}
@@ -263,7 +265,8 @@ img{max-width:100%}
 <main>
 <header class="banner" id="home">
 <div class="banner__anim" aria-hidden="true">
-<img class="banner__background" src="assets/background.webp" alt="">
+<img class="banner__background" src="assets/background.jpg" alt="">
+<img class="banner__spaceship" src="assets/spaceship.png" alt="">
 <div class="flare-motion"></div>
 <div class="flare-pulse"></div>
 </div>
