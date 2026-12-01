@@ -67,15 +67,18 @@
     .corelog__icon{width:20px; height:20px;}
   }
 
-  /* ---------- banner: department, name, position + 19-frame cosmic zoom ---------- */
-  .banner{position:relative; padding:110px 8vw 104px; overflow:hidden; background:radial-gradient(ellipse at top left, var(--glow), transparent 55%), linear-gradient(to bottom, var(--limestone) 0%, var(--paper) 100%);}
+  /* ---------- banner: black-hole scene with slow, restrained light movement ---------- */
+  .banner{position:relative; padding:110px 8vw 104px; overflow:hidden; background:#050812; isolation:isolate;}
   .banner__anim{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
-  .banner__frame{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right center; transform:scale(1.06); opacity:0; transition:opacity 0.28s ease-in-out; will-change:opacity;}
-  .banner__frame.is-active{opacity:0.92;}
-  :root[data-theme="light"] .banner__frame.is-active{opacity:0.22; mix-blend-mode:multiply;}
-  /* Soft left & bottom vignette so typography stays crisp and blends seamlessly into the page */
-  .banner__anim::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--paper) 0%, rgba(15,20,40,0.82) 34%, rgba(15,20,40,0.18) 68%, transparent 100%), linear-gradient(to top, var(--paper) 0%, transparent 24%); pointer-events:none;}
-  :root[data-theme="light"] .banner__anim::after{background:linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0.86) 40%, rgba(251,247,238,0.25) 75%, transparent 100%), linear-gradient(to top, var(--paper) 0%, transparent 24%);}
+  .banner__background{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%; opacity:.88;}
+  .flare-motion{position:absolute; left:47%; top:-54%; width:82%; height:190%; transform-origin:67% 50%; mix-blend-mode:screen; opacity:.19; animation:flareTurn 180s linear infinite;}
+  .flare-motion::before{content:""; position:absolute; inset:8% 0; border-radius:50%; background:radial-gradient(ellipse at 67% 50%, transparent 0 27%, rgba(255,224,190,.12) 30%, transparent 35%), conic-gradient(from 15deg at 67% 50%, transparent 0deg, rgba(255,190,125,.04) 38deg, rgba(255,225,190,.22) 62deg, transparent 92deg, transparent 180deg, rgba(255,155,90,.10) 238deg, transparent 278deg, transparent 360deg); filter:blur(18px);}
+  .flare-pulse{position:absolute; inset:0; background:radial-gradient(ellipse at 82% 25%,rgba(255,232,200,.10),transparent 30%); mix-blend-mode:screen; opacity:.55; animation:flarePulse 17s ease-in-out infinite alternate;}
+  @keyframes flareTurn{to{transform:rotate(360deg)}}
+  @keyframes flarePulse{from{opacity:.35}to{opacity:.72}}
+  /* Keep the left side calm and dark so the name and role remain easy to read. */
+  .banner__anim::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,8,18,.88) 0%,rgba(5,8,18,.70) 34%,rgba(5,8,18,.22) 68%,rgba(5,8,18,.05) 100%),linear-gradient(to top,rgba(5,8,18,.45),transparent 30%); pointer-events:none;}
+  @media(prefers-reduced-motion:reduce){.flare-motion,.flare-pulse{animation:none}}
   .hero__contours{position:absolute; inset:0; width:100%; height:100%; opacity:0.35; pointer-events:none; z-index:1; color:var(--contour);}
   .banner__text{position:relative; z-index:2; max-width:760px; text-align:left;}
   .banner h1{font-size:clamp(2.4rem, 5vw, 3.6rem); font-weight:600; line-height:1.05; letter-spacing:-0.01em; margin-top:12px;}
@@ -260,8 +263,9 @@ img{max-width:100%}
 <main>
 <header class="banner" id="home">
 <div class="banner__anim" aria-hidden="true">
-<img class="banner__frame is-active" id="bannerLayerA" src="figures/banner-01.jpg" alt="">
-<img class="banner__frame" id="bannerLayerB" src="figures/banner-02.jpg" alt="" style="display:none">
+<img class="banner__background" src="assets/background.webp" alt="">
+<div class="flare-motion"></div>
+<div class="flare-pulse"></div>
 </div>
 <svg class="hero__contours" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
 <path d="M650 0 C760 90 580 140 760 230 S1020 330 1200 250 M620 0 C730 100 550 150 730 240 S990 340 1200 270 M590 0 C700 110 520 160 700 250 S960 350 1200 290" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -398,22 +402,7 @@ window.addEventListener("scroll",()=>{
  });
 },{passive:true});
 
-(() => {
- const TOTAL_FRAMES=19,FOLDER="figures/",EXT=".jpg",INTERVAL_MS=220;
- const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const a=document.getElementById("bannerLayerA"),b=document.getElementById("bannerLayerB");
- if(!a||!b||reduced)return;
- const paths=Array.from({length:TOTAL_FRAMES},(_,i)=>`${FOLDER}banner-${String(i+1).padStart(2,"0")}${EXT}`);
- paths.forEach(path=>{const image=new Image();image.src=path});
- let current=0,showingA=true;
- window.setInterval(()=>{
-  current=(current+1)%paths.length;
-  const next=paths[current];
-  if(showingA){b.style.display="block";b.src=next;b.classList.add("is-active");a.classList.remove("is-active")}
-  else{a.style.display="block";a.src=next;a.classList.add("is-active");b.classList.remove("is-active")}
-  showingA=!showingA;
- },INTERVAL_MS);
-})();
+
 })();
 </script>
 
